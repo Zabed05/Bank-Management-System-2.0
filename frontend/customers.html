@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System | Customers</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Bank System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="customers.html" class="active">Customers</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="create-account.html">Create Account</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <h2>Customers</h2>
+            <p>Welcome, Admin</p>
+        </header>
+
+        <section class="transactions">
+
+            <h2>All Customers</h2>
+
+            <input
+                type="text"
+                class="searchBar"
+                id="customerSearch"
+                placeholder="Search by customer ID or name..."
+            >
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Phone Number</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customersTableBody">
+                    <tr>
+                        <td>C001</td>
+                        <td>Rahul Sharma</td>
+                        <td>25</td>
+                        <td>9876543210</td>
+                        <td>rahul@gmail.com</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

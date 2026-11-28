@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System | Transactions</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Bank System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="customers.html">Customers</a>
+            <a href="transactions.html" class="active">Transactions</a>
+            <a href="create-account.html">Create Account</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <h2>Transactions</h2>
+            <p>Welcome, Admin</p>
+        </header>
+
+        <section class="transactions">
+
+            <h2>All Transactions</h2>
+
+            <input
+                type="text"
+                class="searchBar"
+                id="transactionSearch"
+                placeholder="Search by transaction ID or account number..."
+            >
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Account Number</th>
+                        <th>Transaction Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionsTableBody">
+                    <tr>
+                        <td>TXN001</td>
+                        <td>10001</td>
+                        <td>Deposit</td>
+                        <td>₹ 5,000</td>
+                        <td>20-11-2026</td>
+                        <td>12:00:00</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

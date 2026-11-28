@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System | Create Account</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Bank System</h2>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="customers.html">Customers</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="create-account.html" class="active">Create Account</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <h2>Create New Account</h2>
+            <p>Welcome, Admin</p>
+        </header>
+
+        <section class="transactions">
+
+            <h2>Account Details</h2>
+
+            <form id="accountForm">
+
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <input type="text" id="customerName"
+                           placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age"
+                           placeholder="Enter age" min="18" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+                    <select id="accountType" required>
+                        <option value="">Select Account Type</option>
+                        <option value="Savings">Savings Account</option>
+                        <option value="Current">Current Account</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="initialBalance">Initial Deposit</label>
+                    <input type="number" id="initialBalance"
+                           placeholder="Enter initial deposit"
+                           min="0" step="0.01" required>
+                </div>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

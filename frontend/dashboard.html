@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Bank System</h2>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="accounts.html">Accounts</a>
+            <a href="customers.html">Customers</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="create-account.html">Create Account</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <h2>Dashboard</h2>
+            <p>Welcome, Admin</p>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </header>
+
+        <!-- Statistics -->
+        <section class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Accounts</h3>
+                <p id="totalAccounts">120</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Customers</h3>
+                <p id="totalCustomers">95</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Balance</h3>
+                <p id="totalBalance">₹ 5,00,000</p>
+            </div>
+
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="transactions">
+            <h2>Recent Transactions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Account Number</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentTransactionsBody">
+                    <tr>
+                        <td>TXN001</td>
+                        <td>1001</td>
+                        <td>Deposit</td>
+                        <td>₹ 5,000</td>
+                        <td>20-11-2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>
