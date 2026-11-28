@@ -363,7 +363,7 @@ if (recentTransactionsBody) {
                     <td>${transaction.accountNumber}</td>
                     <td>${transaction.transactionType}</td>
                     <td>₹${transaction.amount}</td>
-                    <td>${transaction.dateTime}</td>
+                    <td>${transaction.date}</td>
                 `;
 
                 recentTransactionsBody.appendChild(row);

@@ -4,12 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bank Management System</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="welcome-page">
 
-    <script>
-        window.location.href = "login.html";
-    </script>
+    <div class="welcome-container">
+
+        <div class="welcome-header">
+            <h1>Welcome to Our Bank</h1>
+            <p>Secure, Simple and Convenient Banking</p>
+        </div>
+
+        <div class="welcome-cards">
+
+            <div class="welcome-card">
+                <div class="welcome-icon">🏦</div>
+                <h2>Customer Banking</h2>
+                <p>Deposit, withdraw, transfer money and check your account balance.</p>
+                <button onclick="window.location.href='banking.html'">
+                    Customer Banking
+                </button>
+            </div>
+
+            <div class="welcome-card admin-card">
+                <div class="welcome-icon">👨‍💼</div>
+                <h2>Admin Panel</h2>
+                <p>Manage customer accounts, view transactions and oversee banking activities.</p>
+                <button onclick="window.location.href='login.html'">
+                    Admin Login
+                </button>
+            </div>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
