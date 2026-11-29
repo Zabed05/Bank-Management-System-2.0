@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* ================================
+   Banking Operations Dashboard
+================================ */
+
+.banking-page {
+    min-height: 100vh;
+    padding: 30px 20px;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.banking-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.banking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.banking-header h1 {
+    color: #1e293b;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.banking-header p {
+    color: #64748b;
+}
+
+.banking-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.banking-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+}
+
+.banking-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.banking-card .card-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #dbeafe;
+    font-size: 28px;
+}
+
+.banking-card h3 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+.banking-card p {
+    color: #64748b;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+.banking-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.banking-card button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 800px) {
+    .banking-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .banking-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* Deposit Money Page */
+
+#depositForm {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#depositForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+#depositForm input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+#depositForm input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#depositForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#depositForm button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+#depositMessage {
+    max-width: 450px;
+    margin: 15px auto;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Back to Banking Button */
+
+.container > button {
+    display: block;
+    margin: 20px auto;
+    padding: 11px 22px;
+    background: #e5e7eb;
+    color: #333;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container > button:hover {
+    background: #d1d5db;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    #depositForm {
+        margin: 25px 15px;
+        padding: 22px;
+    }
+}
+
+
+
+/* Withdraw Money Page */
+
+#withdrawForm {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#withdrawForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+#withdrawForm input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#withdrawForm input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#withdrawForm button {
+    width: 100%;
+    padding: 13px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#withdrawForm button:hover {
+    background: #b91c1c;
+}
+
+#withdrawMessage {
+    text-align: center;
+    font-weight: 600;
+}
+
+
+
+/* Transfer Money Page */
+
+#transferForm {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#transferForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+#transferForm input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#transferForm input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#transferForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#transferForm button:hover {
+    background: #1d4ed8;
+}
+
+#transferMessage {
+    text-align: center;
+    font-weight: 600;
+}
+
+
+/* Check Balance Page */
+
+#balanceForm {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+#balanceForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#balanceForm input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#balanceForm input:focus {
+    border-color: #2563eb;
+}
+
+#balanceForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#balanceForm button:hover {
+    background: #1d4ed8;
+}
+
+.balance-card {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #eff6ff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.balance-card h2 {
+    color: #2563eb;
+    font-size: 28px;
+    margin-top: 15px;
+}

@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Balance</title>
+    <link rel="stylesheet" href="css/banking.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 style="text-align: center; margin-top: 30px;">Check Account Balance</h1>
+        <p style="text-align: center;">Enter your account number to view your balance.</p>
+
+        <form id="balanceForm">
+
+            <label for="balanceAccountNumber">Account Number</label>
+            <input
+                type="number"
+                id="balanceAccountNumber"
+                placeholder="Enter account number"
+                required
+            >
+
+            <button type="submit">Check Balance</button>
+
+        </form>
+
+        <div id="balanceResult"></div>
+
+        <button onclick="location.href='banking.html'">
+            Back to Banking
+        </button>
+    </div>
+
+    <script src="js/banking.js"></script>
+</body>
+</html>
