@@ -2,10 +2,18 @@ package com.zabed.bank.model;
 
 import com.zabed.bank.exception.InsufficientBalanceException;
 import com.zabed.bank.exception.InvalidAmountException;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
+@Entity
+@DiscriminatorValue("CURRENT")
 public class CurrentAccount extends Account{
 
     private static final double LIMIT = 10000;
+
+    public CurrentAccount() {
+        super();
+    }
 
     public CurrentAccount(int accountNumber, double balance, Customer customer) {
         super(accountNumber, balance, customer);

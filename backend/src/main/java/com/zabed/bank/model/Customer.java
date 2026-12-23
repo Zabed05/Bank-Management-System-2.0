@@ -2,8 +2,13 @@ package com.zabed.bank.model;
 
 // Customer class only contain information related to the customer
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Customer {
 
+    @Id
     private String customerId;
     private String name;
     private int age;

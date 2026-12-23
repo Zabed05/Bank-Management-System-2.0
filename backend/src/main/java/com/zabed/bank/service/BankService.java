@@ -3,6 +3,9 @@ package com.zabed.bank.service;
 import com.zabed.bank.model.*;
 import com.zabed.bank.exception.*;
 
+import com.zabed.bank.repository.AccountRepository;
+import com.zabed.bank.repository.CustomerRepository;
+import com.zabed.bank.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -13,14 +16,27 @@ import java.util.Map;
 @Service
 public class BankService {
 
-    private final List<Account> accounts = new ArrayList<>();
+    private AccountRepository accountRepository;
+    private CustomerRepository customerRepository;
+    private TransactionRepository transactionRepository;
 
-    private int nextAccountNumber = 1001;
-    private int nextCustomerId = 1;
+
+    public BankService(AccountRepository accountRepository,
+                       CustomerRepository customerRepository,
+                       TransactionRepository transactionRepository){
+
+        this.accountRepository = accountRepository;
+        this.customerRepository = customerRepository;
+        this.transactionRepository = transactionRepository;
+    }
 
     // Generate Account Number
     public int generateAccountNumber() {
-        return nextAccountNumber++;
+        return accountRepository.findAll()
+                .stream()
+                .mapToInt(Account::getAccountNumber)
+                .max()
+                .orElse(1000) + 1;
     }
 
     // Create Account
@@ -32,10 +48,15 @@ public class BankService {
         if (customer.getCustomerId() == null ||
                 customer.getCustomerId().isEmpty()) {
 
+            long nextId = customerRepository.count() + 1;
+
             customer.setCustomerId(
-                    String.format("C%03d", nextCustomerId++)
+                    String.format("C%03d", nextId)
             );
         }
+
+        customerRepository.save(customer);
+
         int accountNumber = generateAccountNumber();
 
         Account account;
@@ -49,29 +70,29 @@ public class BankService {
                     accountNumber, balance, customer);
         }
         else {
-            throw new IllegalArgumentException(
-                    "Invalid account type");
+            throw new IllegalArgumentException("Invalid account type");
         }
 
-        accounts.add(account);
-
-        return account;
+        return accountRepository.save(account);
     }
 
     // Find Account
     public Account findAccount(int accountNumber) {
 
-        return accounts.stream()
-                .filter(account ->
-                        account.getAccountNumber() == accountNumber)
-                .findFirst()
+        return accountRepository.findByAccountNumber(accountNumber)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Account not found"));
     }
 
     // Get All Accounts
     public List<Account> getAllAccounts() {
+        List<Account> accounts = accountRepository.findAll();
         return accounts;
+    }
+
+    // Get all Customers
+    public List<Customer> getAllCustomers(){
+        return customerRepository.findAll();
     }
 
     // Deposit
@@ -82,7 +103,7 @@ public class BankService {
 
         account.deposit(amount);
 
-        return account;
+        return accountRepository.save(account);
     }
 
     // Withdraw
@@ -94,7 +115,7 @@ public class BankService {
 
         account.withdraw(amount);
 
-        return account;
+        return accountRepository.save(account);
     }
 
     // Delete Account
@@ -102,7 +123,7 @@ public class BankService {
 
         Account account = findAccount(accountNumber);
 
-        accounts.remove(account);
+        accountRepository.delete(account);
     }
 
     // Transfer Money
@@ -123,14 +144,17 @@ public class BankService {
 
         sender.withdraw(amount);
         receiver.deposit(amount);
+
+        accountRepository.save(sender);
+        accountRepository.save(receiver);
     }
 
     // Get All Unique Customers
-    public List<Customer> getAllCustomers() {
+    public List<Customer> getCustomersWithAccount() {
 
         Map<String, Customer> customers = new LinkedHashMap<>();
 
-        for (Account account : accounts) {
+        for (Account account : accountRepository.findAll()) {
             Customer customer = account.getCustomer();
 
             if (customer != null) {
@@ -146,13 +170,12 @@ public class BankService {
 
     // Get All Transactions
     public List<Transaction> getAllTransactions() {
+        return transactionRepository.findAll();
+    }
 
-        List<Transaction> allTransactions = new ArrayList<>();
-
-        for (Account account : accounts) {
-            allTransactions.addAll(account.getTransactions());
-        }
-
-        return allTransactions;
+    // Get Transactions By Account Number
+    public List<Transaction> getTransactionsByAccount(int accountNumber) {
+        return transactionRepository
+                .findByAccountAccountNumber(accountNumber);
     }
 }

@@ -6,23 +6,39 @@ package com.zabed.bank.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.zabed.bank.exception.InsufficientBalanceException;
 import com.zabed.bank.exception.InvalidAmountException;
+import jakarta.persistence.*;
 
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "account_type")
 public abstract class Account {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long accountId;
 
     private int accountNumber;
     private double balance;
+
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
     private Customer customer;
 
-    private List<Transaction> transactions;
+    @OneToMany(mappedBy = "account",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    @JsonIgnore
+    private List<Transaction> transactions = new ArrayList<>();
+
+    public Account(){}
 
     // Constructors
     public Account(int accountNumber, double balance, Customer customer){
         this.accountNumber = accountNumber;
         this.balance = balance;
         this.customer = customer;
-        this.transactions = new ArrayList<>();
     }
 
     // Getters
@@ -85,7 +101,7 @@ public abstract class Account {
 
     // Add Transaction
     protected void addTransaction(String type, double amount){
-        Transaction transaction = new Transaction(getAccountNumber(), type, amount);
+        Transaction transaction = new Transaction(this, type, amount);
 
         transactions.add(transaction);
     }

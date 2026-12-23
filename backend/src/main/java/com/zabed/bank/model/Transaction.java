@@ -1,22 +1,38 @@
 package com.zabed.bank.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
+@Entity
 public class Transaction {
     private static int nextTransactionId = 10001;
 
+    @Id
     private int transactionId;
-    private int accountNumber;
     private String transactionType;
     private double amount;
     private LocalDate date;
     private LocalTime time;
 
-    public Transaction(int accountNumber, String transactionType, double amount){
+    @ManyToOne
+    @JoinColumn(name = "account_id")
+    @JsonIgnore
+    private Account account;
+
+    public Transaction(){
+
+    }
+
+    public Transaction(Account account, String transactionType, double amount){
         this.transactionId = nextTransactionId++;
-        this.accountNumber = accountNumber;
+        this.account = account;
         this.transactionType = transactionType;
         this.amount = amount;
         this.date = LocalDate.now();
@@ -43,8 +59,12 @@ public class Transaction {
         return time;
     }
 
+    public Account getAccount(){
+        return account;
+    }
     public int getAccountNumber() {
-        return accountNumber;
+        if(account == null) return 0;
+        return account.getAccountNumber();
     }
 
     // Display Transacton
@@ -52,7 +72,7 @@ public class Transaction {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
         System.out.println("Transaction ID: " + transactionId);
-        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Account Number: " + getAccountNumber());
         System.out.println("Type  : " + transactionType);
         System.out.println("Amount : " + amount);
         System.out.println("Date :" + date.format(formatter));

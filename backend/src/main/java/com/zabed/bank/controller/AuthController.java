@@ -1,13 +1,20 @@
 package com.zabed.bank.controller;
 
+import com.zabed.bank.model.Customer;
+import com.zabed.bank.repository.CustomerRepository;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "*")
 public class AuthController {
+    private final CustomerRepository customerRepository;
 
-    @PostMapping("/login")
+    public AuthController(CustomerRepository customerRepository) {
+        this.customerRepository = customerRepository;
+    }
+
+    @PostMapping("/admin-login")
     public String login(@RequestBody LoginRequest request) {
 
         if ("admin".equals(request.getUsername()) &&
@@ -17,6 +24,17 @@ public class AuthController {
         }
 
         throw new RuntimeException("Invalid username or password");
+    }
+
+    @PostMapping("/customer-login")
+    public String customerLogin(@RequestBody LoginRequest request) {
+
+        Customer customer = customerRepository
+                .findByCustomerId(request.getUsername())
+                .orElseThrow(() ->
+                        new RuntimeException("Customer not found"));
+
+        return "Login successful";
     }
 
     public static class LoginRequest {
