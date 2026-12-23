@@ -1,3 +1,58 @@
+// Load Dashboard
+const customerId = localStorage.getItem("customerId");
+
+async function loadCustomerStats() {
+
+    if (!customerId) {
+        alert("Customer ID not found!");
+        window.location.href = "customer-login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/dashboard/customer-stats/${customerId}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch customer accounts");
+        }
+
+        const accounts = await response.json();
+
+        const container = document.getElementById("accountContainer");
+
+        container.innerHTML = "";
+
+        if (accounts.length === 0) {
+            container.textContent = "No accounts found.";
+            return;
+        }
+
+        accounts.forEach(account => {
+
+            const accountCard = document.createElement("div");
+
+            accountCard.className = "customer-account";
+
+            accountCard.innerHTML = `
+                <h3>Account Number: ${account.accountNumber} (${account.accountType})</h3>
+                <h2>Available Balance : ₹${Number(account.balance).toFixed(2)}</h2>
+            `;
+
+            container.appendChild(accountCard);
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("accountContainer")
+            .textContent = "Unable to load account information.";
+    }
+}
+
+loadCustomerStats();
+
 // Deposit
 const depositForm = document.getElementById("depositForm");
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="../../css/banking.css">
+</head>
+<body class="banking-page">
+
+    <div class="banking-container">
+
+        <!-- Dashboard Header -->
+        <div class="banking-header">
+            <h1>Customer Dashboard</h1>
+            <p>Welcome back! Manage your banking activities securely.</p>
+        </div>
+
+        <!-- Customer Account Information -->
+        <div class="account-info">
+            <h2>My Accounts</h2>
+
+            <div id="accountContainer">
+                Loading accounts...
+            </div>
+        </div>
+
+        <!-- Banking Services -->
+        <div class="banking-grid">
+
+            <div class="banking-card">
+                <div class="card-icon">💰</div>
+                <h3>Deposit Money</h3>
+                <p>Add money to your bank account.</p>
+                <button onclick="location.href='deposit.html'">
+                    Deposit
+                </button>
+            </div>
+
+            <div class="banking-card">
+                <div class="card-icon">💸</div>
+                <h3>Withdraw Money</h3>
+                <p>Withdraw money from your account.</p>
+                <button onclick="location.href='withdraw.html'">
+                    Withdraw
+                </button>
+            </div>
+
+            <div class="banking-card">
+                <div class="card-icon">🔄</div>
+                <h3>Transfer Money</h3>
+                <p>Transfer money to another account.</p>
+                <button onclick="location.href='transfer.html'">
+                    Transfer
+                </button>
+            </div>
+
+            <!-- <div class="banking-card">
+                <div class="card-icon">🏦</div>
+                <h3>Check Balance</h3>
+                <p>View your current account balance.</p>
+                <button onclick="location.href='balance.html'">
+                    Check Balance
+                </button>
+            </div> -->
+
+            <div class="banking-card">
+                <div class="card-icon">📜</div>
+                <h3>Transaction History</h3>
+                <p>View all your previous transactions.</p>
+                <button onclick="location.href='transactions.html'">
+                    View History
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+        <div class="logout-section">
+            <button onclick="logout()">Logout</button>
+        </div>
+
+    </div>
+
+    <script src="../../js/banking.js"></script>
+
+</body>
+</html>

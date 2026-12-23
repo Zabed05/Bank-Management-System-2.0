@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deposit Money</title>
-    <link rel="stylesheet" href="css/banking.css">
+    <title>Withdraw Money</title>
+    <link rel="stylesheet" href="../../css/banking.css">
 </head>
 <body>
 
     <div class="container">
-        <h1 style="text-align: center; margin-top: 30px;">Deposit Money</h1>
-        <p style="text-align: center;">Enter your account details to deposit money.</p>
+        <h1 style="text-align: center; margin-top: 30px;">Withdraw Money</h1>
+        <p style="text-align: center;">Enter your account details to withdraw money.</p>
 
-        <form id="depositForm">
+        <form id="withdrawForm">
 
             <label for="accountNumber">Account Number</label>
             <input
@@ -23,7 +23,7 @@
                 required
             >
 
-            <label for="amount">Deposit Amount (₹)</label>
+            <label for="amount">Withdrawal Amount (₹)</label>
             <input
                 type="number"
                 id="amount"
@@ -33,17 +33,17 @@
                 required
             >
 
-            <button type="submit">Deposit Money</button>
+            <button type="submit">Withdraw Money</button>
 
         </form>
 
-        <p id="depositMessage"></p>
+        <p id="withdrawMessage"></p>
 
         <button onclick="location.href='banking.html'">
             Back to Banking
         </button>
     </div>
 
-    <script src="js/banking.js"></script>
+    <script src="../../js/banking.js"></script>
 </body>
 </html>

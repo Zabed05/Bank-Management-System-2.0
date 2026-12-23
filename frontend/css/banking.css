@@ -34,6 +34,86 @@
     color: #64748b;
 }
 
+
+/* Customer Account Information */
+
+.account-info {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.account-info h2 {
+    margin-bottom: 12px;
+}
+
+.account-info p {
+    margin-bottom: 15px;
+}
+
+.account-info h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.account-info h1 {
+    font-size: 32px;
+}
+
+/* Logout Section */
+
+.logout-section {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.logout-section button {
+    padding: 12px 35px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-section button:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
+
+/* Improved responsive dashboard */
+
+@media (max-width: 550px) {
+    .banking-page {
+        padding: 20px 15px;
+    }
+
+    .banking-header h1 {
+        font-size: 27px;
+    }
+
+    .account-info {
+        padding: 20px;
+    }
+
+    .account-info h1 {
+        font-size: 27px;
+    }
+
+    .banking-card {
+        padding: 25px 20px;
+    }
+}
+
 .banking-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

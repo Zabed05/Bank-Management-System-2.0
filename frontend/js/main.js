@@ -71,6 +71,7 @@ if (accountForm) {
     });
 }
 
+// Login
 
 const loginForm = document.getElementById("loginForm");
 
@@ -82,7 +83,27 @@ if (loginForm) {
         const username = document.getElementById("username").value.trim();
         const password = document.getElementById("password").value.trim();
 
-        fetch("http://localhost:8080/api/auth/login", {
+        // Identify login type
+        const role = loginForm.dataset.role;
+
+        // Set API endpoint and redirect page
+        let apiUrl;
+        let redirectPage;
+
+        if (role === "admin") {
+            apiUrl = "http://localhost:8080/api/auth/admin-login";
+            redirectPage = "dashboard.html";
+        }
+        else if (role === "customer") {
+            apiUrl = "http://localhost:8080/api/auth/customer-login";
+            redirectPage = "customer-dashboard.html";
+        }
+        else {
+            alert("Invalid login type");
+            return;
+        }
+
+        fetch(apiUrl, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -96,17 +117,23 @@ if (loginForm) {
             if (!response.ok) {
                 throw new Error("Invalid username or password");
             }
+
             return response.text();
         })
         .then(message => {
             alert(message);
-            window.location.href = "dashboard.html";
+
+            if(role == "customer"){
+                const customerId = localStorage.setItem("customerId", username);
+            }
+            window.location.href = redirectPage;
         })
         .catch(error => {
             alert(error.message);
         });
     });
 }
+
 
 // Logout
 const logoutBtn = document.getElementById("logoutBtn");
@@ -116,7 +143,7 @@ if (logoutBtn) {
         const confirmLogout = confirm("Are you sure you want to logout?");
 
         if (confirmLogout) {
-            window.location.href = "login.html";
+            window.location.href = "../../index.html";
         }
     });
 }
@@ -309,32 +336,33 @@ const totalAccounts = document.getElementById("totalAccounts");
 
 if (totalAccounts) {
 
-    Promise.all([
-        fetch("http://localhost:8080/api/accounts").then(response => response.json()),
-        fetch("http://localhost:8080/api/customers").then(response => response.json())
-    ])
-    .then(([accounts, customers]) => {
+    fetch("http://localhost:8080/api/dashboard/stats")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load customers");
+            }
+            return response.json();
+        })
 
-        // Total Accounts
-        totalAccounts.textContent = accounts.length;
+        .then(data => {
 
-        // Total Customers
-        document.getElementById("totalCustomers").textContent =
-            customers.length;
+            // Total Accounts
+            document.getElementById("totalAccounts").textContent =
+                data.totalAccounts;
 
-        // Total Balance
-        const balance = accounts.reduce(
-            (total, account) => total + account.balance,
-            0
-        );
+            // Total Customers
+            document.getElementById("totalCustomers").textContent =
+                data.totalCustomers;
 
-        document.getElementById("totalBalance").textContent =
-            "₹" + balance.toLocaleString("en-IN");
+            // Total Balance
 
-    })
-    .catch(error => {
-        console.error("Dashboard Error:", error);
-    });
+            document.getElementById("totalBalance").textContent =
+                "₹" + data.totalBalance.toLocaleString("en-IN");
+
+        })
+        .catch(error => {
+            console.error("Dashboard Error:", error);
+        });
 }
 
 

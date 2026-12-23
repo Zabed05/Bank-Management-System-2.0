@@ -1,5 +1,8 @@
 
-/* Reset */
+/* ================================
+   Reset
+================================ */
+
 * {
     margin: 0;
     padding: 0;
@@ -12,7 +15,11 @@ body {
     color: #333;
 }
 
-/* Sidebar */
+
+/* ================================
+   Sidebar
+================================ */
+
 .sidebar {
     width: 240px;
     height: 100vh;
@@ -43,13 +50,21 @@ body {
     color: white;
 }
 
-/* Main Content */
+
+/* ================================
+   Main Content
+================================ */
+
 .main-content {
     margin-left: 240px;
     padding: 30px;
 }
 
-/* Header */
+
+/* ================================
+   Header
+================================ */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -78,7 +93,11 @@ body {
     background-color: #334155;
 }
 
-/* Dashboard Cards */
+
+/* ================================
+   Dashboard Cards
+================================ */
+
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -105,7 +124,11 @@ body {
     color: #1e293b;
 }
 
-/* Transactions */
+
+/* ================================
+   Transactions
+================================ */
+
 .transactions {
     background-color: white;
     padding: 25px;
@@ -140,8 +163,13 @@ td {
     font-size: 14px;
 }
 
-/* Responsive */
+
+/* ================================
+   Dashboard Responsive
+================================ */
+
 @media (max-width: 768px) {
+
     .sidebar {
         width: 180px;
     }
@@ -171,7 +199,9 @@ td {
 }
 
 
-/* Create Account Form */
+/* ================================
+   Create Account Form
+================================ */
 
 .form-group {
     margin-bottom: 20px;
@@ -213,7 +243,11 @@ td {
     background-color: #334155;
 }
 
-/* Search Bar */
+
+/* ================================
+   Search Bar
+================================ */
+
 .searchBar {
     width: 100%;
     padding: 12px;
@@ -223,102 +257,6 @@ td {
     font-size: 14px;
 }
 
-
-/* Login Page */
-
-body:has(.login-container) {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #f1f5f9;
-}
-
-/* Login Container */
-.login-container {
-    width: 100%;
-    max-width: 420px;
-    background: #ffffff;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
-}
-
-/* Login Heading */
-.login-container h2 {
-    text-align: center;
-    color: #1e293b;
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.login-container .subtitle {
-    text-align: center;
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 30px;
-}
-
-/* Form */
-.login-container .form-group {
-    margin-bottom: 22px;
-}
-
-.login-container label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #334155;
-}
-
-.login-container input {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-    outline: none;
-    transition: border 0.3s;
-}
-
-.login-container input:focus {
-    border-color: #2563eb;
-}
-
-/* Login Button */
-.login-container button {
-    width: 100%;
-    padding: 13px;
-    background: #1e293b;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.login-container button:hover {
-    background: #334155;
-}
-
-/* Footer */
-.login-container .login-footer {
-    text-align: center;
-    margin-top: 25px;
-    font-size: 13px;
-    color: #64748b;
-}
-
-/* Responsive */
-@media (max-width: 480px) {
-    .login-container {
-        margin: 20px;
-        padding: 30px 22px;
-    }
-}
 
 /* ================================
    Welcome Page
@@ -431,9 +369,13 @@ body:has(.login-container) {
     background: #6d28d9;
 }
 
-/* Responsive Design */
+
+/* ================================
+   Welcome Responsive
+================================ */
 
 @media (max-width: 650px) {
+
     .welcome-cards {
         grid-template-columns: 1fr;
     }
